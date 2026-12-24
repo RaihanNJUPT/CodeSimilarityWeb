@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Workspace | C++ Source Similarity</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+</head>
+<body class="workspace-layout">
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18H6a4 4 0 0 1-.7-7.9 6.7 6.7 0 0 1 13-.8A4.4 4.4 0 0 1 18 18h-1m-5 3V11m-4 4 4-4 4 4"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 7-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m2 6a3 3 0 0 0 4 0l4-4a3 3 0 0 0-4-4l-1 1"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 5-6 7 6 7m8-14 6 7-6 7m-2-16-4 18"/></symbol>
+        <symbol id="i-repo" viewBox="0 0 24 24"><path d="M5 2h13v20l-4-3-4 3v-4H5zm0 15h13M9 6h5m-5 4h5"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zm9 0v6h5M8 12h8m-8 4h8"/></symbol>
+    </svg>
+    <div class="nav-shell">
+        <nav class="topbar" aria-label="Application">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">C++</span>
+                <span><span class="brand-accent">C++</span> Source Code Similarity Checker</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/workspace" aria-current="page">Workspace</a>
+                <a href="/features">Features</a>
+                <a href="/how-it-works">How It Works</a>
+                <a href="/about">About</a>
+            </div>
+            <div class="nav-actions">
+                <label class="theme-control" for="theme">
+                    <span aria-hidden="true">&#9728;</span>
+                    <select id="theme" aria-label="Theme" disabled>
+                        <option value="dark">Dark</option>
+                        <option value="light">Light</option>
+                        <option value="system">System</option>
+                    </select>
+                </label>
+            </div>
+        </nav>
+    </div>
+    <main class="workspace-page">
+        <header class="dashboard-heading">
+            <div>
+                <p class="eyebrow">Comparison workspace</p>
+                <h1>Compare two C++ programs</h1>
+                <p>Add both source programs, then select Check Similarity to generate your report.</p>
+            </div>
+            <button class="login" type="button" id="examples">Load Examples</button>
+        </header>
+        <form id="compare" aria-label="Compare two programs" data-mode="upload">
+            <div class="input-modes" role="group" aria-label="Input method">
+                <button type="button" data-mode="upload" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg> Upload Files</button>
+                <button type="button" data-import="url" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg> Enter URLs</button>
+                <button type="button" data-mode="paste" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Paste Code</button>
+                <button type="button" data-import="github" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-repo"/></svg> GitHub Repository</button>
+            </div>
+            <div class="grid sources">
+                <section class="editor">
+                    <div class="editor-heading">
+                        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+                        <label class="title" for="first">Program A <small>(C++ Source Code)</small></label>
+                    </div>
+                    <div class="upload">
+                        <svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>
+                        <div><p id="first-file-status">Drag &amp; Drop or Browse File</p><label for="first-file">Choose File<span class="sr-only"> for Program A</span></label></div>
+                        <input class="sr-only" type="file" id="first-file" aria-describedby="first-file-status" accept=".cpp,.cc,.cxx,.h,.hpp,.txt,text/plain">
+                    </div>
+                    <textarea id="first" spellcheck="false" placeholder="// Paste the first C++ program here"></textarea>
+                </section>
+                <span class="source-swap" aria-hidden="true">&harr;</span>
+                <section class="editor">
+                    <div class="editor-heading">
+                        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+                        <label class="title" for="second">Program B <small>(C++ Source Code)</small></label>
+                    </div>
+                    <div class="upload">
+                        <svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>
+                        <div><p id="second-file-status">Drag &amp; Drop or Browse File</p><label for="second-file">Choose File<span class="sr-only"> for Program B</span></label></div>
+                        <input class="sr-only" type="file" id="second-file" aria-describedby="second-file-status" accept=".cpp,.cc,.cxx,.h,.hpp,.txt,text/plain">
+                    </div>
+                    <textarea id="second" spellcheck="false" placeholder="// Paste the second C++ program here"></textarea>
+                </section>
+            </div>
+            <div class="actions">
+                <button class="primary" type="submit" id="submit"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Check Similarity <span aria-hidden="true">&rarr;</span></button>
+                <p id="status" role="status"></p>
+            </div>
+        </form>
+        <section id="results" hidden tabindex="-1" aria-labelledby="result-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Analysis report</p>
+                    <h2 id="result-title">Comparison results</h2>
+                </div>
+                <p id="verdict" class="badge"></p>
+            </div>
+            <div class="grid metrics">
+                <div><span>Keyword distance</span><strong id="keyword-distance"></strong><small>Euclidean distance</small></div>
+                <div><span>Identifier distance</span><strong id="identifier-distance"></strong><small>Euclidean distance</small></div>
+                <div><span>Combined distance</span><strong id="combined-distance"></strong><small>Weighted distance &middot; 0 to 1</small></div>
+            </div>
+            <p>Lower distances indicate closer measured features, not necessarily equivalent programs. Identifier counts are lexical and may include library names.</p>
+            <details open>
+                <summary>Keyword frequencies</summary>
+                <div class="table-scroll" id="keyword-table"></div>
+            </details>
+            <details>
+                <summary>Keyword vectors X1 and X2</summary>
+                <pre id="vectors"></pre>
+            </details>
+            <details>
+                <summary>Identifier frequencies</summary>
+                <div class="table-scroll" id="identifier-table"></div>
+            </details>
+        </section>
+    </main>
+    <dialog id="source-import" aria-labelledby="import-title" aria-describedby="import-help">
+        <h2 id="import-title"></h2>
+        <p id="import-help"></p>
+        <form id="import-form" method="dialog">
+            <label for="first-url">Program A file URL</label>
+            <input id="first-url" type="url" placeholder="https://..." required>
+            <label for="second-url">Program B file URL</label>
+            <input id="second-url" type="url" placeholder="https://..." required>
+            <div class="import-actions">
+                <button class="primary" type="submit">Load both files</button>
+                <button class="account-link" type="button" id="import-cancel">Cancel</button>
+            </div>
+            <p id="import-status" role="status"></p>
+        </form>
+    </dialog>
+</body>
+</html>

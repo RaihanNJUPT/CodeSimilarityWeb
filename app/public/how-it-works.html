@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How It Works | C++ Source Similarity</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/theme.js"></script>
+</head>
+<body class="guide-layout">
+    <div class="nav-shell">
+        <nav class="topbar" aria-label="Application">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">C++</span>
+                <span><span class="brand-accent">C++</span> Source Code Similarity Checker</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/workspace">Workspace</a>
+                <a href="/features">Features</a>
+                <a href="/how-it-works" aria-current="page">How It Works</a>
+                <a href="/about">About</a>
+            </div>
+            <div class="nav-actions">
+                <label class="theme-control" for="theme">
+                    <span aria-hidden="true">&#9728;</span>
+                    <select id="theme" aria-label="Theme" disabled>
+                        <option value="dark">Dark</option>
+                        <option value="light">Light</option>
+                        <option value="system">System</option>
+                    </select>
+                </label>
+            </div>
+        </nav>
+    </div>
+    <main class="guide-page">
+        <header class="method-heading">
+            <p class="eyebrow">Step-by-step guide</p>
+            <h1>How It Works</h1>
+            <p>Compare two C++ programs and learn what each distance in the report tells you.</p>
+        </header>
+        <ol class="grid features workflow-steps" role="list">
+            <li>
+                <div class="feature-heading"><span class="feature-icon" aria-hidden="true">01</span><p class="eyebrow">Input</p></div>
+                <h2>Add two programs</h2>
+                <p>Choose <strong>Upload Files</strong> or <strong>Paste Code</strong> to add Program A and Program B. Then select <strong>Check Similarity</strong>.</p>
+            </li>
+            <li>
+                <div class="feature-heading"><span class="feature-icon" aria-hidden="true">02</span><p class="eyebrow">Counting</p></div>
+                <h2>Count keywords and names</h2>
+                <p>The checker reads the source without running it. It uses hash tables to count keywords and identifiers separately for each program.</p>
+            </li>
+            <li>
+                <div class="feature-heading"><span class="feature-icon" aria-hidden="true">03</span><p class="eyebrow">Calculation</p></div>
+                <h2>Calculate the distances</h2>
+                <p>Counts for matching keywords are aligned in vectors X1 and X2. Euclidean distance measures the gap between them. The combined distance also accounts for structure and identifiers.</p>
+            </li>
+            <li>
+                <div class="feature-heading"><span class="feature-icon" aria-hidden="true">04</span><p class="eyebrow">Results</p></div>
+                <h2>Read the report</h2>
+                <p>Review the distances, frequency tables, and keyword vectors. A smaller distance means a closer match on the measured features, not proof that the programs behave the same.</p>
+            </li>
+        </ol>
+        <aside class="method-example" aria-labelledby="workflow-example-title">
+            <div><p class="eyebrow">Try it yourself</p><h2 id="workflow-example-title">Start with the sample programs</h2></div>
+            <p>In the workspace, select <strong>Load Examples</strong> and then <strong>Check Similarity</strong>. The sample programs have matching keyword counts but different identifier counts. See <a href="/features">Features</a> for an explanation of each score.</p>
+        </aside>
+        <a class="primary guide-cta" href="/workspace">Open the comparison workspace <span aria-hidden="true">&rarr;</span></a>
+    </main>
+</body>
+</html>

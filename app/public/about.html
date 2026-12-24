@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About | C++ Source Similarity</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/theme.js"></script>
+</head>
+<body class="guide-layout">
+    <div class="nav-shell">
+        <nav class="topbar" aria-label="Application">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">C++</span>
+                <span><span class="brand-accent">C++</span> Source Code Similarity Checker</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/workspace">Workspace</a>
+                <a href="/features">Features</a>
+                <a href="/how-it-works">How It Works</a>
+                <a href="/about" aria-current="page">About</a>
+            </div>
+            <div class="nav-actions">
+                <label class="theme-control" for="theme">
+                    <span aria-hidden="true">&#9728;</span>
+                    <select id="theme" aria-label="Theme" disabled>
+                        <option value="dark">Dark</option>
+                        <option value="light">Light</option>
+                        <option value="system">System</option>
+                    </select>
+                </label>
+            </div>
+        </nav>
+    </div>
+    <main class="guide-page">
+        <header class="method-heading">
+            <p class="eyebrow">Course design project</p>
+            <h1>About the checker</h1>
+            <p>A local coursework tool that shows how hash tables and distance calculations can be used to compare two C++ programs.</p>
+        </header>
+        <div class="grid features">
+            <article>
+                <div class="feature-heading"><p class="eyebrow">Purpose</p></div>
+                <h2>Make comparisons explainable</h2>
+                <p>The report shows the keyword vectors and frequency tables behind the scores so you can inspect what differs between the two files.</p>
+            </article>
+            <article>
+                <div class="feature-heading"><p class="eyebrow">Implementation</p></div>
+                <h2>Native C++ analyzer</h2>
+                <p>The web interface and Windows console use the same analyzer. It compares keyword and identifier counts and also measures structural differences.</p>
+            </article>
+            <article>
+                <div class="feature-heading"><p class="eyebrow">Local use</p></div>
+                <h2>Source code is not executed</h2>
+                <p>The server runs on your computer. Each source can be up to 256 KiB. The checker reads the code without compiling or running it, and removes its temporary copies after comparison.</p>
+            </article>
+            <article>
+                <div class="feature-heading"><p class="eyebrow">Limitations</p></div>
+                <h2>Similarity is not equivalence</h2>
+                <p>A low distance means the measured features are close. It does not prove that the two programs behave the same or that one was copied.</p>
+            </article>
+        </div>
+        <a class="primary guide-cta" href="/workspace">Open the comparison workspace <span aria-hidden="true">&rarr;</span></a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Features | C++ Source Similarity</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/theme.js"></script>
+</head>
+<body class="guide-layout">
+    <div class="nav-shell">
+        <nav class="topbar" aria-label="Application">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">C++</span>
+                <span><span class="brand-accent">C++</span> Source Code Similarity Checker</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/workspace">Workspace</a>
+                <a href="/features" aria-current="page">Features</a>
+                <a href="/how-it-works">How It Works</a>
+                <a href="/about">About</a>
+            </div>
+            <div class="nav-actions">
+                <label class="theme-control" for="theme">
+                    <span aria-hidden="true">&#9728;</span>
+                    <select id="theme" aria-label="Theme" disabled>
+                        <option value="dark">Dark</option>
+                        <option value="light">Light</option>
+                        <option value="system">System</option>
+                    </select>
+                </label>
+            </div>
+        </nav>
+    </div>
+    <main class="guide-page">
+        <header class="method-heading">
+            <p class="eyebrow">Analysis features</p>
+            <h1>What the checker measures</h1>
+            <p>The hash table counts tokens. The distances tell you which aspects of the two programs are similar.</p>
+        </header>
+        <div class="grid features">
+            <article>
+                <div class="feature-heading"><span class="feature-icon" aria-hidden="true">#</span><p class="eyebrow">Counting method</p></div>
+                <h2>Hash table</h2>
+                <p>Each keyword or identifier is a key. Every occurrence increases its count. This builds the frequency tables; it does not produce a score.</p>
+            </article>
+            <article>
+                <div class="feature-heading"><span class="feature-icon" aria-hidden="true">C++</span><p class="eyebrow">Language tokens</p></div>
+                <h2>Keyword distance</h2>
+                <p>Compares counts of reserved words like <code>int</code> and <code>return</code>. Renaming a variable does not change this distance.</p>
+            </article>
+            <article>
+                <div class="feature-heading"><span class="feature-icon" aria-hidden="true">Aa</span><p class="eyebrow">Names in code</p></div>
+                <h2>Identifier distance</h2>
+                <p>Compares how often names like <code>count</code> and <code>total</code> appear. It can detect renaming even when the keyword counts match.</p>
+            </article>
+            <article>
+                <div class="feature-heading"><span class="feature-icon" aria-hidden="true">&Sigma;</span><p class="eyebrow">Overall comparison</p></div>
+                <h2>Combined distance</h2>
+                <p>Weights keywords (60%), structure (30%), and identifiers (10%). The result ranges from 0 to 1; lower means closer, not necessarily equivalent.</p>
+            </article>
+        </div>
+        <aside class="method-example" aria-labelledby="method-example-title">
+            <div><p class="eyebrow">Worked example</p><h2 id="method-example-title">What happens when a variable is renamed?</h2></div>
+            <p>In the bundled selection-sort example, the keyword distance is <strong>0.0000</strong>, but the identifier distance is above zero. The combined distance is <strong>0.1439</strong>. In the workspace, select <strong>Load Examples</strong>, then <strong>Check Similarity</strong> to see the full report.</p>
+        </aside>
+        <a class="primary guide-cta" href="/workspace">Go to the comparison workspace <span aria-hidden="true">&rarr;</span></a>
+    </main>
+</body>
+</html>
